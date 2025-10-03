@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Estacionamento</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: #128C7E;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 8px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #555;
+            font-size: 0.95rem;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus {
+            border-color: #25D366;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.2);
+        }
+        
+        button {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: 5px;
+        }
+        
+        button:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        
+        .btn-danger {
+            background-color: #dc3545;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+        
+        .btn-info {
+            background-color: #17a2b8;
+        }
+        
+        .btn-info:hover {
+            background-color: #138496;
+        }
+        
+        .btn-warning {
+            background-color: #ffc107;
+            color: #212529;
+        }
+        
+        .btn-warning:hover {
+            background-color: #e0a800;
+        }
+        
+        .mobile-table {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            min-width: 600px;
+        }
+        
+        th, td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 0.9rem;
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .status-active {
+            color: #28a745;
+            font-weight: 600;
+        }
+        
+        .status-inactive {
+            color: #dc3545;
+            font-weight: 600;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .actions button {
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            width: auto;
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .total {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: 15px;
+            text-align: right;
+            color: #128C7E;
+        }
+        
+        .whatsapp-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            color: #25D366;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 15px;
+            border-radius: 6px;
+            background-color: rgba(37, 211, 102, 0.1);
+            transition: all 0.3s;
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .whatsapp-link:hover {
+            background-color: rgba(37, 211, 102, 0.2);
+            text-decoration: none;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 30px 0;
+            color: #6c757d;
+            font-size: 1rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            color: #6c757d;
+            font-size: 0.85rem;
+        }
+        
+        .rate-info {
+            background-color: #e8f5e9;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            border-left: 4px solid #25D366;
+            font-size: 0.9rem;
+        }
+        
+        .time-display {
+            font-weight: 600;
+            color: #128C7E;
+            font-size: 1rem;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            padding: 15px;
+            border-radius: 6px;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(-150%);
+            transition: transform 0.5s;
+        }
+        
+        .notification.success {
+            background-color: #28a745;
+        }
+        
+        .notification.error {
+            background-color: #dc3545;
+        }
+        
+        .notification.warning {
+            background-color: #ffc107;
+            color: #212529;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+        }
+        
+        .mobile-only {
+            display: block;
+        }
+        
+        .desktop-only {
+            display: none;
+        }
+        
+        .card-list {
+            display: none;
+        }
+        
+        .vehicle-card {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-left: 4px solid #25D366;
+        }
+        
+        .vehicle-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .vehicle-info div {
+            margin-bottom: 5px;
+        }
+        
+        .vehicle-info strong {
+            display: block;
+            color: #555;
+            font-size: 0.85rem;
+        }
+        
+        .vehicle-info span {
+            font-size: 1rem;
+            color: #333;
+        }
+        
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .card-actions button {
+            flex: 1;
+            padding: 10px;
+            font-size: 0.85rem;
+        }
+        
+        .daily-report {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .report-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .report-date {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .report-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .report-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .report-actions button {
+            flex: 1;
+        }
+        
+        .day-change-info {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        /* Media Queries para diferentes tamanhos de tela */
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 15px 10px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .subtitle {
+                font-size: 0.9rem;
+            }
+            
+            .card {
+                padding: 15px;
+            }
+            
+            h2 {
+                font-size: 1.3rem;
+            }
+            
+            .vehicle-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-actions {
+                flex-direction: column;
+            }
+            
+            .mobile-table {
+                display: none;
+            }
+            
+            .card-list {
+                display: block;
+            }
+            
+            .report-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .report-header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .report-actions {
+                flex-direction: column;
+            }
+        }
+        
+        @media (min-width: 481px) and (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .mobile-table {
+                display: block;
+            }
+            
+            .card-list {
+                display: none;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .actions button {
+                width: 100%;
+            }
+            
+            .report-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .container {
+                max-width: 1200px;
+                padding: 20px;
+            }
+            
+            .mobile-table {
+                display: block;
+            }
+            
+            .card-list {
+                display: none;
+            }
+            
+            button {
+                width: auto;
+            }
+            
+            .actions button {
+                width: auto;
+            }
+            
+            .report-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Controle de Estacionamento</h1>
+            <p class="subtitle">Sistema integrado com WhatsApp | Valor por hora: R$ 5,00</p>
+        </header>
+        
+        <!-- Aviso de Mudança de Dia -->
+        <div id="day-change-alert" class="day-change-info" style="display: none;">
+            <i class="fas fa-sync-alt"></i>
+            <strong>NOVO DIA DETECTADO!</strong> - O histórico do dia anterior foi limpo automaticamente.
+        </div>
+        
+        <!-- Relatório Diário -->
+        <div class="daily-report">
+            <div class="report-header">
+                <div class="report-title">Relatório Diário</div>
+                <div class="report-date" id="current-date">Carregando data...</div>
+            </div>
+            <div class="report-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="total-vehicles">0</div>
+                    <div class="stat-label">Veículos Hoje</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="total-value">R$ 0,00</div>
+                    <div class="stat-label">Valor Arrecadado</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="active-vehicles">0</div>
+                    <div class="stat-label">Veículos Ativos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="completed-services">0</div>
+                    <div class="stat-label">Serviços Concluídos</div>
+                </div>
+            </div>
+            <div class="report-actions">
+                <button class="btn-info" onclick="generateDailyReport()">
+                    <i class="fas fa-chart-bar"></i>
+                    Gerar Relatório Completo
+                </button>
+                <button class="btn-secondary" onclick="sendDailyReport()">
+                    <i class="fab fa-whatsapp"></i>
+                    Enviar por WhatsApp
+                </button>
+                <button class="btn-warning" onclick="clearHistoryManually()">
+                    <i class="fas fa-broom"></i>
+                    Limpar Histórico
+                </button>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>Registrar Entrada de Veículo</h2>
+            <div class="rate-info">
+                <strong>Taxa:</strong> R$ 5,00 por hora | <strong>Forma de Cálculo:</strong> Arredondamento para cima (ex: 1h10min = 2 horas)
+            </div>
+            <form id="vehicle-form">
+                <div class="form-group">
+                    <label for="plate">Placa do Veículo</label>
+                    <input type="text" id="plate" placeholder="Ex: ABC-1234" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="model">Modelo do Veículo</label>
+                    <input type="text" id="model" placeholder="Ex: Honda Civic" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="owner">Nome do Proprietário</label>
+                    <input type="text" id="owner" placeholder="Nome completo" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Telefone (WhatsApp)</label>
+                    <input type="tel" id="phone" placeholder="(11) 99999-9999" required>
+                </div>
+                
+                <button type="submit">
+                    <i class="fas fa-car"></i>
+                    Registrar Entrada e Enviar Comprovante
+                </button>
+            </form>
+        </div>
+        
+        <div class="card">
+            <h2>Veículos no Estacionamento</h2>
+            
+            <!-- Versão Mobile - Cards -->
+            <div class="card-list" id="active-vehicles-cards">
+                <!-- Veículos ativos serão inseridos aqui via JavaScript -->
+            </div>
+            
+            <!-- Versão Desktop/Tablet - Tabela -->
+            <div class="mobile-table">
+                <table id="active-vehicles-table">
+                    <thead>
+                        <tr>
+                            <th>Placa</th>
+                            <th>Modelo</th>
+                            <th>Proprietário</th>
+                            <th>Entrada</th>
+                            <th>Tempo</th>
+                            <th>Valor</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="active-vehicles-list">
+                        <!-- Veículos ativos serão inseridos aqui via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="empty-state" id="empty-active">
+                Nenhum veículo no estacionamento no momento.
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>Histórico de Veículos - HOJE</h2>
+            
+            <!-- Versão Mobile - Cards -->
+            <div class="card-list" id="history-cards">
+                <!-- Histórico será inserido aqui via JavaScript -->
+            </div>
+            
+            <!-- Versão Desktop/Tablet - Tabela -->
+            <div class="mobile-table">
+                <table id="vehicle-history-table">
+                    <thead>
+                        <tr>
+                            <th>Placa</th>
+                            <th>Modelo</th>
+                            <th>Proprietário</th>
+                            <th>Entrada</th>
+                            <th>Saída</th>
+                            <th>Tempo</th>
+                            <th>Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-list">
+                        <!-- Histórico será inserido aqui via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="empty-state" id="empty-history">
+                Nenhum registro no histórico de hoje.
+            </div>
+        </div>
+        
+        <footer>
+            <p>Sistema de Controle de Estacionamento &copy; 2023</p>
+        </footer>
+    </div>
+
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-text">Comprovante enviado com sucesso!</span>
+    </div>
+
+    <script>
+        // Taxa por hora
+        const HOURLY_RATE = 5.00;
+        
+        // Array para armazenar os veículos ativos
+        let activeVehicles = [];
+        
+        // Array para armazenar o histórico
+        let vehicleHistory = [];
+        
+        // Elementos do DOM
+        const vehicleForm = document.getElementById('vehicle-form');
+        const activeVehiclesList = document.getElementById('active-vehicles-list');
+        const historyList = document.getElementById('history-list');
+        const emptyActive = document.getElementById('empty-active');
+        const emptyHistory = document.getElementById('empty-history');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notification-text');
+        const activeVehiclesCards = document.getElementById('active-vehicles-cards');
+        const historyCards = document.getElementById('history-cards');
+        const dayChangeAlert = document.getElementById('day-change-alert');
+        
+        // Elementos do relatório
+        const currentDateElement = document.getElementById('current-date');
+        const totalVehiclesElement = document.getElementById('total-vehicles');
+        const totalValueElement = document.getElementById('total-value');
+        const activeVehiclesElement = document.getElementById('active-vehicles');
+        const completedServicesElement = document.getElementById('completed-services');
+        
+        // Variável para controlar o dia atual
+        let currentDay = '';
+        
+        // Inicializar a aplicação
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verificar mudança de dia
+            checkDayChange();
+            
+            // Carregar dados do localStorage
+            loadFromLocalStorage();
+            
+            // Atualizar as tabelas
+            updateActiveVehiclesTable();
+            updateHistoryTable();
+            
+            // Atualizar relatório diário
+            updateDailyReport();
+            
+            // Configurar o formulário
+            vehicleForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                registerVehicle();
+            });
+            
+            // Atualizar o tempo dos veículos a cada minuto
+            setInterval(updateActiveVehiclesTable, 60000);
+            
+            // Verificar mudança de dia a cada hora
+            setInterval(checkDayChange, 3600000);
+            
+            // Verificar tamanho da tela e ajustar layout
+            checkScreenSize();
+            window.addEventListener('resize', checkScreenSize);
+            
+            // Atualizar data atual
+            updateCurrentDate();
+        });
+        
+        // Verificar mudança de dia
+        function checkDayChange() {
+            const today = new Date().toDateString();
+            
+            // Se é a primeira vez ou mudou o dia
+            if (!currentDay) {
+                currentDay = today;
+                return;
+            }
+            
+            if (currentDay !== today) {
+                // DIA MUDOU - Limpar histórico automaticamente
+                clearPreviousDayHistory();
+                currentDay = today;
+                
+                // Mostrar alerta
+                dayChangeAlert.style.display = 'block';
+                setTimeout(() => {
+                    dayChangeAlert.style.display = 'none';
+                }, 5000);
+                
+                // Atualizar interface
+                updateCurrentDate();
+                updateHistoryTable();
+                updateDailyReport();
+                
+                showNotification('Novo dia detectado! Histórico anterior foi limpo.', 'warning');
+            }
+        }
+        
+        // Limpar histórico do dia anterior
+        function clearPreviousDayHistory() {
+            const today = new Date().toDateString();
+            
+            // Manter apenas veículos ativos (que podem ser de dias anteriores)
+            // Limpar todo o histórico
+            vehicleHistory = [];
+            
+            // Salvar mudanças
+            saveToLocalStorage();
+        }
+        
+        // Limpar histórico manualmente
+        function clearHistoryManually() {
+            if (confirm('Tem certeza que deseja limpar todo o histórico de hoje? Esta ação não pode ser desfeita.')) {
+                vehicleHistory = [];
+                saveToLocalStorage();
+                updateHistoryTable();
+                updateDailyReport();
+                showNotification('Histórico limpo com sucesso!', 'success');
+            }
+        }
+        
+        // Atualizar data atual
+        function updateCurrentDate() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            currentDateElement.textContent = now.toLocaleDateString('pt-BR', options);
+        }
+        
+        // Atualizar relatório diário
+        function updateDailyReport() {
+            const today = new Date();
+            const todayString = today.toDateString();
+            
+            // Contar veículos do dia (ativos + históricos)
+            const todayActiveVehicles = activeVehicles.filter(vehicle => {
+                const entryDate = new Date(vehicle.entryTime).toDateString();
+                return entryDate === todayString;
+            });
+            
+            const todayHistoryVehicles = vehicleHistory.filter(vehicle => {
+                const entryDate = new Date(vehicle.entryTime).toDateString();
+                return entryDate === todayString;
+            });
+            
+            // Juntar todos os veículos do dia
+            const allTodayVehicles = [...todayActiveVehicles, ...todayHistoryVehicles];
+            
+            // Calcular valor total do dia (arrecadado + a receber)
+            let totalValue = 0;
+            
+            // Valor dos veículos que já saíram (já pagos)
+            todayHistoryVehicles.forEach(vehicle => {
+                totalValue += vehicle.amount;
+            });
+            
+            // Valor dos veículos ainda ativos (a receber)
+            todayActiveVehicles.forEach(vehicle => {
+                const timeDiff = new Date() - new Date(vehicle.entryTime);
+                const hours = Math.ceil(timeDiff / (1000 * 60 * 60));
+                const estimatedAmount = hours * HOURLY_RATE;
+                totalValue += estimatedAmount;
+            });
+            
+            // Atualizar elementos do relatório
+            totalVehiclesElement.textContent = allTodayVehicles.length;
+            totalValueElement.textContent = `R$ ${totalValue.toFixed(2)}`;
+            activeVehiclesElement.textContent = activeVehicles.length;
+            completedServicesElement.textContent = todayHistoryVehicles.length;
+        }
+        
+        // Gerar relatório diário completo
+        function generateDailyReport() {
+            const today = new Date();
+            const todayString = today.toDateString();
+            
+            // Filtrar veículos do dia
+            const todayActiveVehicles = activeVehicles.filter(vehicle => {
+                const entryDate = new Date(vehicle.entryTime).toDateString();
+                return entryDate === todayString;
+            });
+            
+            const todayHistoryVehicles = vehicleHistory.filter(vehicle => {
+                const entryDate = new Date(vehicle.entryTime).toDateString();
+                return entryDate === todayString;
+            });
+            
+            const allTodayVehicles = [...todayActiveVehicles, ...todayHistoryVehicles];
+            
+            // Calcular totais
+            let totalValue = 0;
+            let receivedValue = 0;
+            let toReceiveValue = 0;
+            
+            // Valor recebido (histórico)
+            todayHistoryVehicles.forEach(vehicle => {
+                receivedValue += vehicle.amount;
+            });
+            
+            // Valor a receber (ativos)
+            todayActiveVehicles.forEach(vehicle => {
+                const timeDiff = new Date() - new Date(vehicle.entryTime);
+                const hours = Math.ceil(timeDiff / (1000 * 60 * 60));
+                const estimatedAmount = hours * HOURLY_RATE;
+                toReceiveValue += estimatedAmount;
+            });
+            
+            totalValue = receivedValue + toReceiveValue;
+            
+            // Criar relatório
+            const report = `
+RELATÓRIO DIÁRIO - ESTACIONAMENTO
+Data: ${today.toLocaleDateString('pt-BR')}
+
+RESUMO FINANCEIRO:
+- Total de veículos hoje: ${allTodayVehicles.length}
+- Veículos ativos: ${todayActiveVehicles.length}
+- Serviços concluídos: ${todayHistoryVehicles.length}
+- Valor recebido: R$ ${receivedValue.toFixed(2)}
+- Valor a receber: R$ ${toReceiveValue.toFixed(2)}
+- VALOR TOTAL DO DIA: R$ ${totalValue.toFixed(2)}
+
+DETALHES DOS VEÍCULOS:
+${allTodayVehicles.map(vehicle => {
+    const entryTime = new Date(vehicle.entryTime);
+    const exitTime = vehicle.exitTime ? new Date(vehicle.exitTime) : null;
+    const status = vehicle.exitTime ? 'CONCLUÍDO' : 'ATIVO';
+    const amount = vehicle.exitTime ? vehicle.amount : (Math.ceil((new Date() - entryTime) / (1000 * 60 * 60)) * HOURLY_RATE);
+    
+    return `
+${vehicle.plate} - ${vehicle.model}
+Proprietário: ${vehicle.owner}
+Entrada: ${entryTime.toLocaleTimeString()}
+Saída: ${exitTime ? exitTime.toLocaleTimeString() : '---'}
+Valor: R$ ${amount.toFixed(2)}
+Status: ${status}
+---------------------------`;
+}).join('')}
+
+Relatório gerado em: ${new Date().toLocaleString('pt-BR')}
+            `;
+            
+            // Abrir relatório em nova janela
+            const reportWindow = window.open('', '_blank');
+            reportWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Relatório Diário - ${today.toLocaleDateString('pt-BR')}</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; margin: 20px; }
+                            pre { background: #f5f5f5; padding: 15px; border-radius: 5px; }
+                            h1 { color: #128C7E; }
+                            .total-highlight { color: #25D366; font-weight: bold; font-size: 1.2em; }
+                        </style>
+                    </head>
+                    <body>
+                        <h1>Relatório Diário - Estacionamento</h1>
+                        <pre>${report}</pre>
+                        <button onclick="window.print()">Imprimir Relatório</button>
+                    </body>
+                </html>
+            `);
+        }
+        
+        // Enviar relatório por WhatsApp
+        function sendDailyReport() {
+            const today = new Date();
+            const todayString = today.toDateString();
+            
+            // Filtrar veículos do dia
+            const todayActiveVehicles = activeVehicles.filter(vehicle => {
+                const entryDate = new Date(vehicle.entryTime).toDateString();
+                return entryDate === todayString;
+            });
+            
+            const todayHistoryVehicles = vehicleHistory.filter(vehicle => {
+                const entryDate = new Date(vehicle.entryTime).toDateString();
+                return entryDate === todayString;
+            });
+            
+            const allTodayVehicles = [...todayActiveVehicles, ...todayHistoryVehicles];
+            
+            // Calcular totais
+            let totalValue = 0;
+            let receivedValue = 0;
+            let toReceiveValue = 0;
+            
+            // Valor recebido (histórico)
+            todayHistoryVehicles.forEach(vehicle => {
+                receivedValue += vehicle.amount;
+            });
+            
+            // Valor a receber (ativos)
+            todayActiveVehicles.forEach(vehicle => {
+                const timeDiff = new Date() - new Date(vehicle.entryTime);
+                const hours = Math.ceil(timeDiff / (1000 * 60 * 60));
+                const estimatedAmount = hours * HOURLY_RATE;
+                toReceiveValue += estimatedAmount;
+            });
+            
+            totalValue = receivedValue + toReceiveValue;
+            
+            // Criar mensagem para WhatsApp
+            const message = `*RELATÓRIO DIÁRIO - ESTACIONAMENTO*
+Data: ${today.toLocaleDateString('pt-BR')}
+
+*RESUMO DO DIA:*
+🚗 Total de veículos: ${allTodayVehicles.length}
+🟢 Veículos ativos: ${todayActiveVehicles.length}
+✅ Serviços concluídos: ${todayHistoryVehicles.length}
+💰 Valor recebido: R$ ${receivedValue.toFixed(2)}
+💳 Valor a receber: R$ ${toReceiveValue.toFixed(2)}
+💵 *VALOR TOTAL: R$ ${totalValue.toFixed(2)}*
+
+*EXEMPLO:*
+Se hoje entraram ${allTodayVehicles.length} carros e cada um pagou R$ 5,00, o total seria R$ ${(allTodayVehicles.length * 5).toFixed(2)}
+
+_Relatório gerado automaticamente_`;
+            
+            // Abrir WhatsApp com o relatório
+            const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            
+            showNotification('Relatório preparado para envio pelo WhatsApp!');
+        }
+        
+        // Verificar tamanho da tela e ajustar layout
+        function checkScreenSize() {
+            if (window.innerWidth <= 480) {
+                document.querySelectorAll('.mobile-table').forEach(el => el.style.display = 'none');
+                document.querySelectorAll('.card-list').forEach(el => el.style.display = 'block');
+            } else {
+                document.querySelectorAll('.mobile-table').forEach(el => el.style.display = 'block');
+                document.querySelectorAll('.card-list').forEach(el => el.style.display = 'none');
+            }
+        }
+        
+        // Mostrar notificação
+        function showNotification(message, type = 'success') {
+            notificationText.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+        
+        // Registrar um novo veículo
+        function registerVehicle() {
+            const plate = document.getElementById('plate').value.toUpperCase();
+            const model = document.getElementById('model').value;
+            const owner = document.getElementById('owner').value;
+            const phone = document.getElementById('phone').value;
+            
+            // Verificar se a placa já está em uso
+            if (activeVehicles.some(vehicle => vehicle.plate === plate)) {
+                showNotification('Já existe um veículo com esta placa no estacionamento.', 'error');
+                return;
+            }
+            
+            // Criar objeto do veículo
+            const vehicle = {
+                plate: plate,
+                model: model,
+                owner: owner,
+                phone: phone,
+                entryTime: new Date(),
+                exitTime: null,
+                amount: 0
+            };
+            
+            // Adicionar ao array de veículos ativos
+            activeVehicles.push(vehicle);
+            
+            // Atualizar a tabela
+            updateActiveVehiclesTable();
+            
+            // Salvar no localStorage
+            saveToLocalStorage();
+            
+            // Limpar o formulário
+            vehicleForm.reset();
+            
+            // Enviar comprovante de entrada via WhatsApp
+            sendEntryReceipt(vehicle);
+            
+            // Atualizar relatório
+            updateDailyReport();
+            
+            // Mostrar mensagem de sucesso
+            showNotification(`Veículo ${plate} registrado e comprovante enviado!`);
+        }
+        
+        // Enviar comprovante de entrada via WhatsApp
+        function sendEntryReceipt(vehicle) {
+            const entryTime = new Date(vehicle.entryTime);
+            const formattedTime = entryTime.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
+            const formattedDate = entryTime.toLocaleDateString('pt-BR');
+            
+            // Criar mensagem formatada corretamente
+            const message = `*COMPROVANTE DE ENTRADA - ESTACIONAMENTO*
+
+Olá ${vehicle.owner}!
+
+Seu veículo foi registrado com sucesso em nosso estacionamento.
+
+*Detalhes do veículo:*
+📋 Placa: ${vehicle.plate}
+🚗 Modelo: ${vehicle.model}
+📅 Data: ${formattedDate}
+⏰ Hora de entrada: ${formattedTime}
+
+*Informações importantes:*
+💰 Taxa: R$ 5,00 por hora
+⏱️ Arredondamento para cima
+📞 Dúvidas: Entre em contato conosco
+
+Agradecemos pela preferência! 🅿️`;
+
+            // Formatando o telefone corretamente
+            const phoneNumber = vehicle.phone.replace(/\D/g, '');
+            
+            // Criar URL do WhatsApp corretamente
+            const whatsappUrl = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(message)}`;
+            
+            // Abrir WhatsApp em uma nova aba
+            setTimeout(() => {
+                window.open(whatsappUrl, '_blank');
+            }, 500);
+        }
+        
+        // Registrar saída de um veículo
+        function registerExit(plate) {
+            const vehicleIndex = activeVehicles.findIndex(vehicle => vehicle.plate === plate);
+            
+            if (vehicleIndex === -1) {
+                showNotification('Veículo não encontrado.', 'error');
+                return;
+            }
+            
+            const vehicle = activeVehicles[vehicleIndex];
+            vehicle.exitTime = new Date();
+            
+            // Calcular o valor a ser pago
+            const timeDiff = vehicle.exitTime - vehicle.entryTime;
+            const hours = Math.ceil(timeDiff / (1000 * 60 * 60)); // Arredondar para cima
+            vehicle.amount = hours * HOURLY_RATE;
+            
+            // Calcular tempo formatado
+            const totalMinutes = Math.floor(timeDiff / (1000 * 60));
+            const displayHours = Math.floor(totalMinutes / 60);
+            const displayMinutes = totalMinutes % 60;
+            vehicle.timeDisplay = `${displayHours}h ${displayMinutes}m`;
+            
+            // Mover para o histórico
+            vehicleHistory.push(vehicle);
+            activeVehicles.splice(vehicleIndex, 1);
+            
+            // Atualizar as tabelas
+            updateActiveVehiclesTable();
+            updateHistoryTable();
+            
+            // Salvar no localStorage
+            saveToLocalStorage();
+            
+            // Atualizar relatório
+            updateDailyReport();
+            
+            // Gerar link do WhatsApp para a saída
+            sendExitReceipt(vehicle, displayHours, displayMinutes);
+            
+            showNotification(`Saída do veículo ${plate} registrada. Valor: R$ ${vehicle.amount.toFixed(2)}`);
+        }
+        
+        // Enviar comprovante de saída via WhatsApp
+        function sendExitReceipt(vehicle, hours, minutes) {
+            const entryTime = new Date(vehicle.entryTime);
+            const exitTime = new Date(vehicle.exitTime);
+            
+            const formattedEntryTime = entryTime.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
+            const formattedExitTime = exitTime.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
+            const formattedDate = exitTime.toLocaleDateString('pt-BR');
+            
+            // Criar mensagem formatada corretamente
+            const message = `*COMPROVANTE DE SAÍDA - ESTACIONAMENTO*
+
+Olá ${vehicle.owner}!
+
+Aqui está o resumo da sua estadia em nosso estacionamento.
+
+*Detalhes do veículo:*
+📋 Placa: ${vehicle.plate}
+🚗 Modelo: ${vehicle.model}
+📅 Data: ${formattedDate}
+
+*Período de estacionamento:*
+⏰ Entrada: ${formattedEntryTime}
+⏰ Saída: ${formattedExitTime}
+⏱️ Tempo total: ${hours}h${minutes > 0 ? ` e ${minutes}min` : ''}
+
+*Valor a pagar:*
+💰 R$ ${vehicle.amount.toFixed(2)} (${hours} hora${hours > 1 ? 's' : ''} x R$ 5,00)
+
+Obrigado pela preferência! 🅿️
+Volte sempre!`;
+
+            // Formatando o telefone corretamente
+            const phoneNumber = vehicle.phone.replace(/\D/g, '');
+            
+            // Criar URL do WhatsApp corretamente
+            const whatsappUrl = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(message)}`;
+            
+            // Abrir WhatsApp em uma nova aba
+            setTimeout(() => {
+                window.open(whatsappUrl, '_blank');
+            }, 500);
+        }
+        
+        // Atualizar a tabela de veículos ativos
+        function updateActiveVehiclesTable() {
+            activeVehiclesList.innerHTML = '';
+            activeVehiclesCards.innerHTML = '';
+            
+            if (activeVehicles.length === 0) {
+                emptyActive.style.display = 'block';
+                return;
+            }
+            
+            emptyActive.style.display = 'none';
+            
+            activeVehicles.forEach(vehicle => {
+                const entryTime = new Date(vehicle.entryTime);
+                const timeDiff = new Date() - entryTime;
+                const totalMinutes = Math.floor(timeDiff / (1000 * 60));
+                const hours = Math.floor(totalMinutes / 60);
+                const minutes = totalMinutes % 60;
+                
+                // Calcular valor estimado (arredondando para cima)
+                const estimatedHours = Math.ceil(timeDiff / (1000 * 60 * 60));
+                const estimatedAmount = estimatedHours * HOURLY_RATE;
+                
+                // Versão tabela
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${vehicle.plate}</td>
+                    <td>${vehicle.model}</td>
+                    <td>${vehicle.owner}</td>
+                    <td>${entryTime.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'})}</td>
+                    <td class="time-display">${hours}h ${minutes}m</td>
+                    <td>R$ ${estimatedAmount.toFixed(2)}</td>
+                    <td class="actions">
+                        <button class="btn-danger" onclick="registerExit('${vehicle.plate}')">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Registrar Saída
+                        </button>
+                    </td>
+                `;
+                activeVehiclesList.appendChild(row);
+                
+                // Versão cards (mobile)
+                const card = document.createElement('div');
+                card.className = 'vehicle-card';
+                card.innerHTML = `
+                    <div class="vehicle-info">
+                        <div>
+                            <strong>Placa</strong>
+                            <span>${vehicle.plate}</span>
+                        </div>
+                        <div>
+                            <strong>Modelo</strong>
+                            <span>${vehicle.model}</span>
+                        </div>
+                        <div>
+                            <strong>Proprietário</strong>
+                            <span>${vehicle.owner}</span>
+                        </div>
+                        <div>
+                            <strong>Entrada</strong>
+                            <span>${entryTime.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'})}</span>
+                        </div>
+                        <div>
+                            <strong>Tempo</strong>
+                            <span class="time-display">${hours}h ${minutes}m</span>
+                        </div>
+                        <div>
+                            <strong>Valor</strong>
+                            <span>R$ ${estimatedAmount.toFixed(2)}</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-danger" onclick="registerExit('${vehicle.plate}')">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Registrar Saída
+                        </button>
+                    </div>
+                `;
+                activeVehiclesCards.appendChild(card);
+            });
+        }
+        
+        // Atualizar a tabela de histórico
+        function updateHistoryTable() {
+            historyList.innerHTML = '';
+            historyCards.innerHTML = '';
+            
+            if (vehicleHistory.length === 0) {
+                emptyHistory.style.display = 'block';
+                return;
+            }
+            
+            emptyHistory.style.display = 'none';
+            
+            // Ordenar por data de saída (mais recente primeiro)
+            const sortedHistory = [...vehicleHistory].sort((a, b) => new Date(b.exitTime) - new Date(a.exitTime));
+            
+            sortedHistory.forEach(vehicle => {
+                const entryTime = new Date(vehicle.entryTime);
+                const exitTime = new Date(vehicle.exitTime);
+                
+                // Versão tabela
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${vehicle.plate}</td>
+                    <td>${vehicle.model}</td>
+                    <td>${vehicle.owner}</td>
+                    <td>${entryTime.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'})}</td>
+                    <td>${exitTime.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'})}</td>
+                    <td>${vehicle.timeDisplay}</td>
+                    <td>R$ ${vehicle.amount.toFixed(2)}</td>
+                `;
+                historyList.appendChild(row);
+                
+                // Versão cards (mobile)
+                const card = document.createElement('div');
+                card.className = 'vehicle-card';
+                card.innerHTML = `
+                    <div class="vehicle-info">
+                        <div>
+                            <strong>Placa</strong>
+                            <span>${vehicle.plate}</span>
+                        </div>
+                        <div>
+                            <strong>Modelo</strong>
+                            <span>${vehicle.model}</span>
+                        </div>
+                        <div>
+                            <strong>Proprietário</strong>
+                            <span>${vehicle.owner}</span>
+                        </div>
+                        <div>
+                            <strong>Entrada</strong>
+                            <span>${entryTime.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'})}</span>
+                        </div>
+                        <div>
+                            <strong>Saída</strong>
+                            <span>${exitTime.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'})}</span>
+                        </div>
+                        <div>
+                            <strong>Tempo</strong>
+                            <span>${vehicle.timeDisplay}</span>
+                        </div>
+                        <div>
+                            <strong>Valor</strong>
+                            <span>R$ ${vehicle.amount.toFixed(2)}</span>
+                        </div>
+                    </div>
+                `;
+                historyCards.appendChild(card);
+            });
+        }
+        
+        // Salvar dados no localStorage
+        function saveToLocalStorage() {
+            localStorage.setItem('activeVehicles', JSON.stringify(activeVehicles));
+            localStorage.setItem('vehicleHistory', JSON.stringify(vehicleHistory));
+            localStorage.setItem('lastDay', currentDay);
+        }
+        
+        // Carregar dados do localStorage
+        function loadFromLocalStorage() {
+            const savedActive = localStorage.getItem('activeVehicles');
+            const savedHistory = localStorage.getItem('vehicleHistory');
+            const savedLastDay = localStorage.getItem('lastDay');
+            
+            if (savedActive) {
+                activeVehicles = JSON.parse(savedActive);
+                // Converter strings de data para objetos Date
+                activeVehicles.forEach(vehicle => {
+                    vehicle.entryTime = new Date(vehicle.entryTime);
+                });
+            }
+            
+            if (savedHistory) {
+                vehicleHistory = JSON.parse(savedHistory);
+                // Converter strings de data para objetos Date
+                vehicleHistory.forEach(vehicle => {
+                    vehicle.entryTime = new Date(vehicle.entryTime);
+                    vehicle.exitTime = new Date(vehicle.exitTime);
+                });
+            }
+            
+            if (savedLastDay) {
+                currentDay = savedLastDay;
+            } else {
+                currentDay = new Date().toDateString();
+            }
+        }
+    </script>
+</body>
+</html>
